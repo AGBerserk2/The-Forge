@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700;1,800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  
+  --color-primary: #6366F1;
+  --color-secondary: #A855F7;
+  --color-accent: #22D3EE;
+  --color-background: #0F172A;
+  --color-surface: #1E293B;
+  
+  --radius-xl: 16px;
+  
+  --shadow-neon: 0 0 15px rgba(34, 211, 238, 0.3);
+  --shadow-pro: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+@layer base {
+  body {
+    @apply bg-background text-slate-50 font-sans antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-bold tracking-tight;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface rounded-full border-[3px] border-background transition-colors hover:bg-primary;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply backdrop-blur-xl bg-white/10 border border-white/10 shadow-pro;
+  }
+  
+  .btn-primary {
+    @apply relative px-6 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-primary to-secondary transition-all duration-300 hover:brightness-110 hover:shadow-[0_0_20px_rgba(99,102,241,0.4)] active:scale-95 border-t border-white/20;
+  }
+  
+  .nav-link {
+    @apply relative text-slate-400 hover:text-white transition-colors duration-200 py-2;
+  }
+  
+  .nav-link.active::after {
+    @apply content-[''] absolute bottom-0 left-0 w-full h-0.5 bg-accent shadow-neon;
+  }
+}
